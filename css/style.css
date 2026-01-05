@@ -1,0 +1,552 @@
+/* =====================
+   🪶 全域設定
+   ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-family: "Noto Serif TC", serif;
+  color: #fff;
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+/* =====================
+   🪶 導覽列設定
+   ===================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 70px;
+  z-index: 1000;
+  transition: all 1.5s ease;
+  background-color: transparent;
+  letter-spacing: 1.2px;
+}
+
+.navbar.scrolled {
+  background: linear-gradient(to right, #34605a, #8aa39b);
+  padding: 20px 70px;
+}
+
+.logo {
+  font-size: 1.6em;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #34605a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 38px;
+  align-items: center;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a,
+.dropdown-title {
+  color: #34605a;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 1em;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active,
+.dropdown:hover .dropdown-title {
+  color: #8aa39b;
+}
+
+/* 分隔線 */
+.nav-links li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background-color: #cfd8d5;
+}
+
+/* =====================
+   🪶 下拉選單設定
+   ===================== */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 130px;
+  padding-top: 8px;
+  z-index: 999;
+  background: transparent;
+}
+
+.dropdown-content li {
+  list-style: none;
+}
+
+.dropdown-content li a {
+  color: #34605a;
+  padding: 10px 18px;
+  display: block;
+  background: transparent;
+  transition: color 0.3s ease;
+}
+
+.dropdown-content li a:hover {
+  color: #8aa39b;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* =====================
+   🪶 Hero 區域
+   ===================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* overflow: hidden; ← 🔸請暫時註解掉這行 */
+  background-attachment: fixed; /* ✅ 核心關鍵 */
+  background-position: center;
+  background-size: cover;
+}
+
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); /* ✅ 降低遮罩深度 */
+  z-index: 1;
+}
+
+.hero1 {
+  background: url('../images/攝影/象山-台北市 改.jpg') center/cover no-repeat;
+}
+.hero2 {
+  background: url('../images/攝影/IMG_3923.jpg') center/cover no-repeat;
+}
+.hero3 {
+  background: url('../images/攝影/IMG_4793.jpg') center/cover no-repeat;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2; /* ✅ 提高層級確保文字顯示 */
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(8px);
+  transition: all 1.2s ease;
+  letter-spacing: 1.5px;
+}
+
+.hero-text.show {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.hero-text h1 {
+  font-size: 4.4em;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.hero-text p {
+  font-size: 1.3em;
+  font-family: "Montserrat", sans-serif;
+  margin-top: 14px;
+  letter-spacing: 2px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  animation: fadeIn 2s ease 2s forwards;
+  opacity: 0;
+  z-index: 5;
+}
+
+.scroll-indicator span {
+  color: #fff;
+  font-size: 0.9em;
+  letter-spacing: 2px;
+}
+
+.arrow-down {
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+  margin: 8px auto 0;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(-45deg); }
+  50% { transform: translateY(8px) rotate(-45deg); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* =====================
+   🪶 關於與通用頁面
+   ===================== */
+.page-hero {
+  position: relative;
+  height: 60vh;
+  background: center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+.page-hero-text {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  letter-spacing: 1.2px;
+}
+
+.page-hero-text h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3.2em;
+  margin-bottom: 10px;
+}
+.page-hero-text p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.15em;
+  letter-spacing: 1.5px;
+}
+
+.page-content {
+  padding: 100px 12%;
+  color: #34605a;
+  background-color: #fff;
+}
+
+/* =====================
+   🪶 關於我區塊
+   ===================== */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.about-image {
+  flex: 1 1 40%;
+  text-align: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+.about-text {
+  flex: 1 1 50%;
+}
+
+.about-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4em;
+  margin-bottom: 24px;
+  color: #34605a;
+  letter-spacing: 1.5px;
+}
+
+.about-text p {
+  font-size: 1.1em;
+  line-height: 1.9;
+  margin-bottom: 18px;
+  color: #3a3a3a;
+  letter-spacing: 0.5px;
+}
+
+.about-quote {
+  font-family: "Noto Serif TC", serif;
+  font-size: 1.2em;
+  font-style: italic;
+  color: #6b9c90;
+  border-left: 4px solid #6b9c90;
+  padding-left: 16px;
+  margin-top: 25px;
+}
+
+/* =====================
+   🪶 經歷頁樣式
+   ===================== */
+.timeline {
+  position: relative;
+  margin: 80px auto;
+  padding-left: 50px;
+  border-left: 3px solid #6b9c90;
+  max-width: 900px;
+}
+
+.timeline-item {
+  margin-bottom: 40px;
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s ease;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  background-color: #6b9c90;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.timeline-item h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.25em;
+  color: #34605a;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.timeline-item p {
+  font-size: 1.05em;
+  color: #3a3a3a;
+  line-height: 1.8;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.timeline-item.animate {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* =====================
+   🪶 社群頁樣式
+   ===================== */
+.social-section {
+  position: relative;
+  z-index: 3;
+  padding: 100px 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* ✅ 改為置左 */
+  justify-content: center;
+  gap: 40px;
+  background: #fff;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #34605a;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+
+.social-link:nth-child(1) { animation-delay: 0.2s; }
+.social-link:nth-child(2) { animation-delay: 0.5s; }
+
+.social-link:hover {
+  color: #8aa39b;
+}
+
+.social-icon {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #34605a;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: border-color 0.3s ease;
+}
+
+.social-link:hover .social-icon {
+  border-color: #8aa39b;
+}
+
+.social-text {
+  font-size: 1.2em;
+  letter-spacing: 1px;
+}
+
+svg {
+  width: 28px;
+  height: 28px;
+  fill: #34605a;
+  transition: fill 0.3s ease;
+}
+
+.social-link:hover svg {
+  fill: #8aa39b;
+}
+
+/* =====================
+   🪶 開場動畫
+   ===================== */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #34605a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+.intro.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+.intro-logo {
+  font-size: 3em;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 4px;
+}
+
+/* =====================
+   🪶 頁尾
+   ===================== */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  background: #fff;
+  color: #34605a;
+  font-size: 0.9em;
+}
+
+/* =====================
+   🪶 背景音樂控制
+   ===================== */
+.audio-wrapper {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  padding: 6px 10px;
+  border-radius: 30px;
+  backdrop-filter: blur(6px);
+}
+
+#volume {
+  accent-color: #8AA39B;
+  width: 120px;
+}
+
+.music-icon {
+  color: #fff;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0.9;
+}
+
+.music-icon.playing {
+  animation: beat 1.3s infinite ease-in-out;
+  color: #ffffff;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* =====================
+   📱 手機板 RWD
+   ===================== */
+@media (max-width: 900px) {
+  .navbar { padding: 18px 24px; }
+  .nav-links { display: none; flex-direction: column; background: rgba(255,255,255,0.95); position: absolute; top: 70px; right: 0; width: 100%; padding: 20px 0; text-align: center; }
+  .nav-links.show { display: flex; }
+  .nav-links li:not(:last-child)::after { display: none; }
+  .hero-text h1 { font-size: 2.8em; }
+  .hero-text p { font-size: 1em; }
+  .scroll-indicator { bottom: 20px; }
+  .about-container { flex-direction: column; text-align: center; }
+  .about-image img { max-width: 280px; }
+  .audio-wrapper { bottom: 15px; right: 15px; padding: 4px 8px; }
+  .social-section { align-items: center; } /* 手機版改回置中 */
+}
+/* ✅ 視差背景設定 */
+.parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HY ART | 攝影作品</title>
+
+  <!-- 🔹 共用樣式 -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+
+  <!-- 🔹 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- 🔹 圖片展示樣式 -->
+  <style>
+    /* Masonry 容器 */
+    .gallery {
+      column-count: 3;
+      column-gap: 16px;
+      padding: 100px 12%;
+      background: #fff;
+    }
+
+    .gallery-item {
+      position: relative;
+      margin-bottom: 16px;
+      cursor: zoom-in;
+      display: inline-block;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox.show {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 6px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    /* 下載按鈕 */
+    .download-btn {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(255,255,255,0.85);
+      color: #34605a;
+      font-size: 0.9em;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      background: #34605a;
+      color: #fff;
+    }
+
+    /* 手機版 RWD */
+    @media (max-width: 1000px) {
+      .gallery {
+        column-count: 2;
+        padding: 80px 8%;
+      }
+    }
+    @media (max-width: 600px) {
+      .gallery {
+        column-count: 1;
+        padding: 70px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 開場動畫 -->
+  <div class="intro"><h1 class="intro-logo">HY ART</h1></div>
+
+  <!-- 🔹 導覽列（共用版） -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">HY ART</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於</a></li>
+      <li><a href="experience.html">經歷</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-title active">作品 ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="photo.html" class="active">攝影</a></li>
+          <li><a href="painting.html">繪畫</a></li>
+        </ul>
+      </li>
+      <li><a href="social.html">社群</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 頁首區 -->
+  <section class="page-hero" style="background-image: url('images/攝影/IMG_3923.jpg');">
+    <div class="page-hero-text">
+      <h1>攝影作品</h1>
+      <p>Photography</p>
+    </div>
+  </section>
+
+  <!-- 🔹 瀑布流相簿 -->
+  <section class="gallery">
+    <!-- 每張圖都可放大與下載 -->
+    <div class="gallery-item"><img src="images/攝影/IMG_0022.jpg" alt="Photo 1"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_0562.jpg" alt="Photo 2"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_0577.jpg" alt="Photo 3"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_0988-6.jpg" alt="Photo 4"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_1034.jpg" alt="Photo 5"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_1039.jpg" alt="Photo 6"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_1229.jpg" alt="Photo 7"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_2550.jpg" alt="Photo 8"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_2641.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_2756.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_2796.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_2920.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3752.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3810.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3869.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3923.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3927.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3938.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_3992.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4029.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4037.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4076.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4206.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4473.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4753.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_475301.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4765.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4766.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4793.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4856.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_4891.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_5274.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_5285.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_6636.jpg" alt="Photo 9"></div>
+    <div class="gallery-item"><img src="images/攝影/IMG_6652.jpg" alt="Photo 9"></div>
+  </section>
+
+  <!-- 🔹 Lightbox (放大檢視) -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+    <a class="download-btn" id="download" href="#" download>下載圖片</a>
+  </div>
+
+  <!-- 🔹 頁尾 -->
+  <footer>
+    <p>© 2025 HY ART | Photography by HY</p>
+  </footer>
+
+  <!-- 🔹 背景音樂控制 -->
+  <div class="audio-wrapper">
+    <span class="music-icon playing" id="music-icon">♫</span>
+    <input type="range" id="volume" min="0" max="100" value="30">
+  </div>
+
+  <div id="yt-player-placeholder"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+  // 開場動畫
+  window.addEventListener('load', () => {
+    document.querySelector('.intro').classList.add('fade-out');
+  });
+
+  // 導覽列效果
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // YouTube 音樂播放器
+  let player, isPlaying = true;
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player('yt-player-placeholder', {
+      height: '0',
+      width: '0',
+      videoId: 'jfKfPfyJRdk',
+      playerVars: { autoplay: 1, loop: 1, playlist: 'jfKfPfyJRdk', controls: 0, mute: 1 },
+      events: { onReady: (e) => { e.target.setVolume(30); e.target.playVideo(); } }
+    });
+  };
+  window.addEventListener('click', () => {
+    if (player && typeof player.unMute === 'function') player.unMute();
+  });
+  document.getElementById("volume").addEventListener("input", (e) => {
+    if (player && typeof player.setVolume === "function") player.setVolume(e.target.value);
+  });
+  const musicIcon = document.getElementById('music-icon');
+  musicIcon.addEventListener('click', () => {
+    if (!player) return;
+    if (isPlaying) { player.pauseVideo(); musicIcon.classList.remove('playing'); }
+    else { player.playVideo(); musicIcon.classList.add('playing'); }
+    isPlaying = !isPlaying;
+  });
+
+  // 圖片放大與下載功能
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+  const downloadBtn = document.getElementById('download');
+  const galleryItems = document.querySelectorAll('.gallery-item img');
+
+  galleryItems.forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.classList.add('show');
+      lightboxImg.src = img.src;
+      downloadBtn.href = img.src;
+    });
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target !== lightboxImg && e.target !== downloadBtn) {
+      lightbox.classList.remove('show');
+    }
+  });
+  </script>
+</body>
+</html>

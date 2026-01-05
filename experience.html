@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HY ART | 經歷</title>
+
+  <!-- 🔹 共用樣式 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- 🔹 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+  /* ✅ 只保留經歷頁特有的樣式，避免覆蓋全域 CSS */
+  body {
+    background-color: #fafafa;
+    color: #333;
+  }
+
+  .page-hero {
+    background: url('images/攝影/IMG_4793.jpg') center/cover no-repeat;
+  }
+
+  .page-hero-text h1 {
+    font-size: 3em;
+    letter-spacing: 2px;
+  }
+
+  .page-hero-text p {
+    font-family: "Montserrat", sans-serif;
+    letter-spacing: 1.2px;
+    margin-top: 6px;
+    color: #e7ebe9;
+  }
+
+  footer {
+    background: #fff;
+    color: #34605a;
+    padding: 25px 0;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .page-hero-text h1 {
+      font-size: 2.2em;
+    }
+  }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 開場動畫 -->
+  <div class="intro"><h1 class="intro-logo">HY ART</h1></div>
+
+  <!-- 🔹 導覽列 -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">HY ART</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於</a></li>
+      <li><a href="experience.html" class="active">經歷</a></li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-title">作品 ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="photo.html">攝影</a></li>
+          <li><a href="painting.html">繪畫</a></li>
+        </ul>
+      </li>
+      <li><a href="social.html">社群</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 頁首背景 -->
+  <section class="page-hero">
+    <div class="page-hero-text">
+      <h1>經歷</h1>
+      <p>Experience</p>
+    </div>
+  </section>
+
+  <!-- 🔹 經歷時間軸 -->
+  <section class="page-content">
+    <div class="timeline">
+      <div class="timeline-item"><h3>第三屆地域行產學合作競賽</h3><p>「宇恒電子｜智慧保全與綠色安防體驗」榮獲第二名</p></div>
+      <div class="timeline-item"><h3>2025【第五屆大和獎】微電影徵選</h3><p>校園組《入圍》｜作品《他與她》</p></div>
+      <div class="timeline-item"><h3>第十八屆 虎尾溪文學獎</h3><p>榮獲佳作</p></div>
+      <div class="timeline-item"><h3>2019–2025 華人希望文化事業股份有限公司</h3><p>擔任美術編輯</p></div>
+      <div class="timeline-item"><h3>2020 全國第20屆弘光美展</h3><p>兩張畫作獲入選</p></div>
+      <div class="timeline-item"><h3>2020 蔦松藝術高中戶外寫生比賽</h3><p>榮獲佳作</p></div>
+      <div class="timeline-item"><h3>國立彰化生活美學館 110年寫生比賽（全國徵件）</h3><p>高中美術班組 優選</p></div>
+      <div class="timeline-item"><h3>2017–2020 古典藝術饗宴巡迴展演</h3><p>共六張畫作參展</p></div>
+      <div class="timeline-item"><h3>2017–2020 古典藝術饗宴巡迴展演</h3><p>擔任展演實習生、燈光組、畫作導覽人員、攝影師</p></div>
+      <div class="timeline-item"><h3>蔦松藝術高中復興畫廊</h3><p>共六張畫作獲收藏</p></div>
+      <div class="timeline-item"><h3>蔦松藝術高中 108學年度</h3><p>榮獲最佳提升獎</p></div>
+      <div class="timeline-item"><h3>2018 全國花燈競賽</h3><p>獲優等</p></div>
+      <div class="timeline-item"><h3>美術科環境管理團隊</h3><p>自高二擔任組長，現任教區團隊主管</p></div>
+      <div class="timeline-item"><h3>全國學生美展</h3><p>參展作品入選</p></div>
+      <div class="timeline-item"><h3>制止中共活摘器官 國際海報徵選</h3><p>參賽</p></div>
+      <div class="timeline-item"><h3>全國學生攝影比賽</h3><p>參賽</p></div>
+    </div>
+  </section>
+
+  <!-- 🔹 頁尾 -->
+  <footer>© 2025 HY ART | Design by HY</footer>
+
+  <!-- 🔹 背景音樂控制 -->
+  <div class="audio-wrapper">
+    <span class="music-icon" id="music-icon">♫</span>
+    <input type="range" id="volume" min="0" max="100" value="30">
+  </div>
+
+  <div id="yt-player-placeholder"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+  // 開場動畫
+  window.addEventListener('load', () => {
+    setTimeout(() => document.querySelector('.intro').classList.add('fade-out'), 800);
+  });
+
+  // 導覽列漸變
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // 時間軸淡入效果
+  const items = document.querySelectorAll('.timeline-item');
+  const revealTimeline = () => {
+    const trigger = window.innerHeight * 0.85;
+    items.forEach(item => {
+      const rect = item.getBoundingClientRect().top;
+      if (rect < trigger) item.classList.add('animate');
+    });
+  };
+  window.addEventListener('scroll', revealTimeline);
+  window.addEventListener('load', revealTimeline);
+
+  // YouTube 背景音樂
+  let player, isPlaying = true;
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player('yt-player-placeholder', {
+      height: '0',
+      width: '0',
+      videoId: 'jfKfPfyJRdk',
+      playerVars: { autoplay: 1, loop: 1, playlist: 'jfKfPfyJRdk', controls: 0, mute: 1 },
+      events: { onReady: (e) => { e.target.setVolume(30); e.target.playVideo(); } }
+    });
+  };
+
+  // 點擊解除靜音
+  window.addEventListener('click', () => {
+    if (player && typeof player.unMute === 'function') player.unMute();
+  });
+
+  // 音量控制
+  document.getElementById("volume").addEventListener("input", (e) => {
+    if (player && typeof player.setVolume === "function") player.setVolume(e.target.value);
+  });
+
+  // 播放 / 暫停控制
+  const musicIcon = document.getElementById('music-icon');
+  musicIcon.addEventListener('click', () => {
+    if (!player) return;
+    if (isPlaying) { player.pauseVideo(); musicIcon.classList.remove('playing'); }
+    else { player.playVideo(); musicIcon.classList.add('playing'); }
+    isPlaying = !isPlaying;
+  });
+  </script>
+</body>
+</html>

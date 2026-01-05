@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HY ART | 首頁</title>
+
+  <!-- 🔹 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+  /* =====================
+     🪶 全域設定
+     ===================== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    scroll-behavior: smooth;
+    font-family: "Noto Serif TC", serif;
+    color: #fff;
+    background-color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* =====================
+     🪶 導覽列設定
+     ===================== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    z-index: 1000;
+    transition: all 0.5s ease;
+  }
+
+  .navbar.scrolled {
+    background: linear-gradient(to right, #34605a, #8aa39b);
+    padding: 18px 60px;
+  }
+
+  .logo {
+    font-size: 1.5em;
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #34605a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .nav-links li { position: relative; }
+
+  .nav-links li a {
+    color: #34605a;
+    text-decoration: none;
+    font-family: "Playfair Display", serif;
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links li a:hover { color: #8aa39b; }
+
+  .nav-links li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 16px;
+    background-color: #cfd8d5;
+  }
+
+  /* 下拉選單 */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 120px;
+    padding-top: 8px;
+    z-index: 999;
+    background: transparent;
+  }
+  .dropdown-content li { list-style: none; }
+  .dropdown-content li a {
+    color: #34605a;
+    padding: 8px 14px;
+    display: block;
+    background: transparent;
+  }
+  .dropdown-content li a:hover { color: #8aa39b; }
+  .dropdown:hover .dropdown-content { display: block; }
+
+  /* =====================
+     🪶 Hero 區域
+     ===================== */
+  .hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background-attachment: fixed; /* ✅ 加這行 */
+  background-position: center;
+  background-size: cover;
+}
+
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: 1;
+  }
+
+  .hero1 { background: url('images/攝影/象山-台北市 改.jpg') center/cover no-repeat; }
+  .hero2 { background: url('images/攝影/IMG_3923.jpg') center/cover no-repeat; }
+  .hero3 { background: url('images/攝影/IMG_4793.jpg') center/cover no-repeat; }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+    transition: all 1.2s ease;
+  }
+  .hero-text.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  .hero-text h1 {
+    font-size: 4em;
+    font-family: "Playfair Display", serif;
+  }
+  .hero-text p {
+    font-size: 1.2em;
+    font-family: "Montserrat", sans-serif;
+    margin-top: 12px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: fadeIn 2s ease 2s forwards;
+    opacity: 0;
+    z-index: 5;
+  }
+  .scroll-indicator span {
+    color: #fff;
+    font-size: 0.9em;
+    letter-spacing: 2px;
+  }
+  .arrow-down {
+    width: 12px;
+    height: 12px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg);
+    margin: 8px auto 0;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-45deg); }
+    50% { transform: translateY(8px) rotate(-45deg); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* 開場動畫 */
+  .intro {
+    position: fixed;
+    inset: 0;
+    background: #34605a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  .intro.fade-out { opacity: 0; visibility: hidden; }
+  .intro-logo {
+    font-size: 3em;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    letter-spacing: 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px 0;
+    background: #fff;
+    color: #34605a;
+    font-size: 0.9em;
+  }
+
+  /* 音樂控制 */
+  .audio-wrapper {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 10px;
+    border-radius: 30px;
+    backdrop-filter: blur(6px);
+  }
+  #volume {
+    accent-color: #8AA39B;
+    width: 120px;
+  }
+
+  .music-icon {
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.9;
+  }
+  .music-icon.playing {
+    animation: beat 1.3s infinite ease-in-out;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    .navbar { padding: 18px 24px; }
+    .nav-links { display: none; flex-direction: column; background: rgba(255,255,255,0.95); position: absolute; top: 70px; right: 0; width: 100%; padding: 20px 0; text-align: center; }
+    .nav-links.show { display: flex; }
+    .hero-text h1 { font-size: 2.6em; }
+    .hero-text p { font-size: 1em; }
+  }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 開場動畫 -->
+  <div class="intro"><h1 class="intro-logo">HY ART</h1></div>
+
+<!-- 🔹 導覽列 -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="logo">HY ART</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html" class="active">首頁</a></li>
+    <li><a href="about.html">關於</a></li>
+    <li><a href="experience.html">經歷</a></li>
+    <li class="dropdown">
+      <a href="#" class="dropdown-title">作品 ▾</a>
+      <ul class="dropdown-content">
+        <li><a href="photo.html">攝影</a></li>
+        <li><a href="painting.html">繪畫</a></li>
+      </ul>
+    </li>
+    <li><a href="social.html">社群</a></li>
+  </ul>
+</nav>
+
+
+
+
+
+  <!-- 🔹 第一頁 -->
+  <section class="hero hero1">
+    <div class="hero-text fade-in show">
+      <h1>Welcome to My World</h1>
+      <p>攝影 × 繪畫 × 生活美學</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="arrow-down"></div>
+    </div>
+  </section>
+
+  <!-- 🔹 第二頁 -->
+  <section class="hero hero2">
+    <div class="hero-text fade-in">
+      <h1>在光影之間</h1>
+      <p>Between Light and Shadow</p>
+    </div>
+  </section>
+
+  <!-- 🔹 第三頁 -->
+  <section class="hero hero3">
+    <div class="hero-text fade-in">
+      <h1>以畫筆書寫</h1>
+      <p>Painting My Inner World</p>
+    </div>
+  </section>
+
+  <footer>© 2025 HY ART | Design by HY</footer>
+
+  <!-- 🔹 背景音樂控制 -->
+  <div class="audio-wrapper">
+    <span class="music-icon" id="music-icon">♫</span>
+    <input type="range" id="volume" min="0" max="100" value="30">
+  </div>
+
+  <div id="yt-player-placeholder"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+  // Hero 淡入效果
+  const fadeEls = document.querySelectorAll('.hero-text');
+  function checkFade() {
+    const wh = window.innerHeight;
+    fadeEls.forEach(el => {
+      const rect = el.getBoundingClientRect().top;
+      if (rect < wh - 150) el.classList.add('show');
+    });
+  }
+  window.addEventListener('scroll', checkFade);
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      checkFade();
+      document.querySelector('.intro').classList.add('fade-out');
+    }, 800);
+  });
+
+  // 導覽列漸變
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // 🎵 YouTube 背景音樂
+  let player, isPlaying = true, ready = false;
+
+  // 當 YouTube API 準備完成
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player('yt-player-placeholder', {
+      height: '0',
+      width: '0',
+      videoId: 'jfKfPfyJRdk', // LoFi Girl
+      playerVars: {
+        autoplay: 1,
+        loop: 1,
+        playlist: 'jfKfPfyJRdk',
+        controls: 0,
+        mute: 1, // ✅ 初始靜音以通過 Chrome 檢查
+      },
+      events: {
+        onReady: (e) => {
+          ready = true;
+          e.target.setVolume(30);
+          e.target.playVideo();
+        }
+      }
+    });
+  };
+
+  // ✅ 用戶點擊後解除靜音（Chrome 允許的互動方式）
+  window.addEventListener('click', () => {
+    if (ready && player && player.unMute) {
+      player.unMute();
+      player.playVideo();
+      console.log("✅ 背景音樂已解除靜音並播放");
+    }
+  });
+
+  // 音量控制
+  document.getElementById("volume").addEventListener("input", (e) => {
+    if (player && player.setVolume) player.setVolume(e.target.value);
+  });
+
+  // 播放 / 暫停控制
+  const musicIcon = document.getElementById('music-icon');
+  musicIcon.addEventListener('click', () => {
+    if (!player) return;
+    if (isPlaying) { player.pauseVideo(); musicIcon.classList.remove('playing'); }
+    else { player.playVideo(); musicIcon.classList.add('playing'); }
+    isPlaying = !isPlaying;
+  });
+</script>
+
+</body>
+</html>

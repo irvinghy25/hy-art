@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HY ART | 社群</title>
+
+  <!-- 共用樣式 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+  body {
+    background-color: #fff;
+    color: #34605a;
+    font-family: "Noto Serif TC", serif;
+  }
+
+  /* 🔹 頁首區 */
+  .page-hero {
+    position: relative;
+    height: 60vh;
+    background: url('images/攝影/IMG_3923.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+  }
+
+  .page-hero-text {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .page-hero-text h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 3em;
+    letter-spacing: 2px;
+  }
+
+  /* 🔹 社群連結區 */
+  .social-section {
+    padding: 100px 10%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* ✅ 圖示與文字置左 */
+    gap: 50px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #34605a;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .social-link:nth-child(1) { animation-delay: 0.2s; }
+  .social-link:nth-child(2) { animation-delay: 0.5s; }
+
+  .social-link:hover {
+    color: #8aa39b;
+  }
+
+  .social-icon {
+    width: 64px;
+    height: 64px;
+    border: 2px solid #34605a;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: border-color 0.3s ease;
+  }
+
+  .social-link:hover .social-icon {
+    border-color: #8aa39b;
+  }
+
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: #34605a;
+    transition: fill 0.3s ease;
+  }
+
+  .social-link:hover svg {
+    fill: #8aa39b;
+  }
+
+  .social-text {
+    font-size: 1.2em;
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center;
+    padding: 25px 0;
+    color: #34605a;
+    background: #fff;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 768px) {
+    .social-section { padding: 80px 6%; }
+    .social-link { flex-direction: row; gap: 15px; }
+    .social-text { font-size: 1.05em; }
+  }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 開場動畫 -->
+  <div class="intro"><h1 class="intro-logo">HY ART</h1></div>
+
+  <!-- 🔹 導覽列 -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">HY ART</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於</a></li>
+      <li><a href="experience.html">經歷</a></li>
+      <li class="dropdown">
+        <span class="dropdown-title">作品 ▾</span>
+        <ul class="dropdown-content">
+          <li><a href="photo.html">攝影</a></li>
+          <li><a href="painting.html">繪畫</a></li>
+        </ul>
+      </li>
+      <li><a href="social.html" class="active">社群</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🔹 Hero 區域 -->
+  <section class="page-hero">
+    <div class="page-hero-text">
+      <h1>社群連結</h1>
+      <p>Social Connections</p>
+    </div>
+  </section>
+
+  <!-- 🔹 主要內容 -->
+  <section class="social-section">
+    <!-- IG -->
+    <a href="https://www.instagram.com/hyphoto_04_01" target="_blank" class="social-link">
+      <div class="social-icon">
+        <!-- Instagram SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+          <path d="M224,202.66A53.34,53.34,0,1,0,277.34,256,53.38,53.38,0,0,0,224,202.66ZM398.8,80A48,48,0,0,0,368,49.2C338.4,40,224,40,224,40S109.6,40,80,49.2A48,48,0,0,0,49.2,80C40,109.6,40,224,40,224s0,114.4,9.2,144A48,48,0,0,0,80,398.8c29.6,9.2,144,9.2,144,9.2s114.4,0,144-9.2a48,48,0,0,0,30.8-30.8c9.2-29.6,9.2-144,9.2-144S408,109.6,398.8,80ZM224,338a82,82,0,1,1,82-82A81.92,81.92,0,0,1,224,338ZM370,150.33a19.19,19.19,0,1,1,19.19-19.19A19.19,19.19,0,0,1,370,150.33Z"/>
+        </svg>
+      </div>
+      <div class="social-text">@hyphoto_04_01</div>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:irvinghy25@gmail.com" class="social-link">
+      <div class="social-icon">
+        <!-- Mail SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <path d="M502.3 190.8 327.4 338.2a72.2 72.2 0 0 1-94.8 0L9.7 190.8A48 48 0 0 1 0 158V400a48 48 0 0 0 48 48H464a48 48 0 0 0 48-48V158a48 48 0 0 1-9.7 32.8zM464 64H48A48 48 0 0 0 0 112v.2l233.4 190.5a24 24 0 0 0 30.2 0L512 112.2V112A48 48 0 0 0 464 64z"/>
+        </svg>
+      </div>
+      <div class="social-text">irvinghy25@gmail.com</div>
+    </a>
+  </section>
+
+  <!-- 🔹 頁尾 -->
+  <footer>
+    <p>© 2025 HY ART | Design by HY</p>
+  </footer>
+
+  <!-- 🔹 背景音樂控制 -->
+  <div class="audio-wrapper">
+    <span class="music-icon" id="music-icon">♫</span>
+    <input type="range" id="volume" min="0" max="100" value="30">
+  </div>
+
+  <div id="yt-player-placeholder"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+  // 開場動畫
+  window.addEventListener('load', () => {
+    setTimeout(() => document.querySelector('.intro').classList.add('fade-out'), 800);
+  });
+
+  // 導覽列漸變
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // 🎵 背景音樂
+  let player, isPlaying = true;
+  window.onYouTubeIframeAPIReady = function() {
+    player = new YT.Player('yt-player-placeholder', {
+      height: '0', width: '0',
+      videoId: 'jfKfPfyJRdk',
+      playerVars: { autoplay: 1, loop: 1, playlist: 'jfKfPfyJRdk', controls: 0, mute: 1 },
+      events: { onReady: (e) => { e.target.setVolume(30); e.target.playVideo(); } }
+    });
+  };
+
+  // 點擊解除靜音
+  window.addEventListener('click', () => {
+    if (player && typeof player.unMute === 'function') player.unMute();
+  });
+
+  // 音量控制
+  document.getElementById("volume").addEventListener("input", (e) => {
+    if (player && typeof player.setVolume === "function") player.setVolume(e.target.value);
+  });
+
+  // 播放 / 暫停控制
+  const musicIcon = document.getElementById('music-icon');
+  musicIcon.addEventListener('click', () => {
+    if (!player) return;
+    if (isPlaying) { player.pauseVideo(); musicIcon.classList.remove('playing'); }
+    else { player.playVideo(); musicIcon.classList.add('playing'); }
+    isPlaying = !isPlaying;
+  });
+  </script>
+</body>
+</html>
